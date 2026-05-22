@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructor Dashboard | Course Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Same base styles as student.html plus these additions */
+        body { overflow: auto; display: block; padding: 20px; }
+        .dashboard-container { max-width: 1400px; margin: 0 auto; }
+        .navbar { background: rgba(26, 31, 46, 0.95); backdrop-filter: blur(10px); border-radius: 15px; padding: 15px 30px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 700; background: linear-gradient(135deg, #fdf04c, #ff6b6b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+        .nav-btn { background: transparent; border: none; color: white; padding: 8px 20px; border-radius: 25px; cursor: pointer; transition: 0.3s; }
+        .nav-btn:hover { background: rgba(253, 240, 76, 0.2); color: #fdf04c; }
+        .logout-btn { background: linear-gradient(135deg, #ff6b6b, #ee5a5a); color: white; }
+        .section { background: rgba(26, 31, 46, 0.8); backdrop-filter: blur(10px); border-radius: 20px; padding: 25px; margin-bottom: 30px; }
+        .section-title { font-size: 24px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .section-title i { color: #fdf04c; }
+        .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; }
+        .course-card { background: rgba(255,255,255,0.05); border-radius: 15px; padding: 20px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); transition: 0.3s; }
+        .course-card:hover { transform: translateY(-5px); border-color: #fdf04c; }
+        .create-btn, .grade-btn { background: linear-gradient(135deg, #4ecdc4, #556270); border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; margin-top: 10px; margin-right: 10px; }
+        .create-btn { background: linear-gradient(135deg, #fdf04c, #ff6b6b); color: #1a1f2e; font-weight: 600; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        th { color: #fdf04c; }
+        .grade-input { width: 70px; padding: 5px; border-radius: 5px; border: none; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background: #1a1f2e; border-radius: 20px; padding: 30px; max-width: 500px; width: 90%; border: 1px solid #fdf04c; }
+        .modal-content input, .modal-content select, .modal-content textarea { width: 100%; padding: 10px; margin-bottom: 15px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; color: white; }
+        .loading { text-align: center; padding: 40px; color: #fdf04c; }
+        @media (max-width: 768px) { .navbar { flex-direction: column; gap: 15px; } }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="navbar">
+            <div class="logo"><i class="fas fa-chalkboard-user"></i> CourseManager Pro</div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="showSection('my-courses')"><i class="fas fa-book"></i> My Courses</button>
+                <button class="nav-btn" onclick="showSection('create-course')"><i class="fas fa-plus-circle"></i> Create Course</button>
+                <button class="nav-btn" onclick="showSection('assignments')"><i class="fas fa-tasks"></i> Assignments</button>
+                <button class="nav-btn" onclick="showSection('grading')"><i class="fas fa-graduation-cap"></i> Grade Submissions</button>
+                <button class="logout-btn nav-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+
+        <div class="user-card" style="background: linear-gradient(135deg, #2a323f, #1a1f2e); border-radius: 20px; padding: 25px; margin-bottom: 30px;">
+            <h2>Welcome, <span id="instructorName">Instructor</span>!</h2>
+            <p>Manage your courses, create assignments, and grade student submissions.</p>
+        </div>
+
+        <div id="my-courses" class="section">
+            <div class="section-title"><i class="fas fa-book-open"></i><span>My Courses</span></div>
+            <div id="myCoursesList" class="courses-grid"><div class="loading">Loading your courses...</div></div>
+        </div>
+
+        <div id="create-course" class="section" style="display:none">
+            <div class="section-title"><i class="fas fa-plus-circle"></i><span>Create New Course</span></div>
+            <form id="createCourseForm" style="max-width:600px">
+                <input type="text" id="courseCode" placeholder="Course Code (e.g., CS301)" required style="width:100%; padding:12px; margin-bottom:15px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; color:white">
+                <input type="text" id="courseTitle" placeholder="Course Title" required style="width:100%; padding:12px; margin-bottom:15px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; color:white">
+                <textarea id="courseDescription" placeholder="Course Description" rows="3" style="width:100%; padding:12px; margin-bottom:15px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; color:white"></textarea>
+                <input type="text" id="courseSchedule" placeholder="Schedule (e.g., Mon/Wed 2:00-3:30 PM)" style="width:100%; padding:12px; margin-bottom:15px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; color:white">
+                <input type="number" id="courseMaxStudents" placeholder="Max Students" value="30" style="width:100%; padding:12px; margin-bottom:15px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; color:white">
+                <button type="submit" class="btn" style="width:100%">Create Course</button>
+            </form>
+        </div>
+
+        <div id="assignments" class="section" style="display:none">
+            <div class="section-title"><i class="fas fa-plus-circle"></i><span>Create Assignment</span></div>
+            <form id="createAssignmentForm" style="max-width:600px; margin-bottom:40px">
+                <select id="assignmentCourseId" required style="width:100%; padding:12px; margin-bottom:15px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; color:white"></select>
+                <input type="text" id="assignmentTitle" placeholder="Assignment Title" required style="width:100%; padding:12px; margin-bottom:15px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; color:white">
+                <textarea id="assignmentDescription" placeholder="Assignment Description" rows="3" style="width:100%; padding:12px; margin-bottom:15px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; color:white"></textarea>
+                <input type="datetime-local" id="assignmentDueDate" required style="width:100%; padding:12px; margin-bottom:15px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; color:white">
+                <input type="number" id="assignmentMaxScore" placeholder="Max Score" value="100" style="width:100%; padding:12px; margin-bottom:15px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; color:white">
+                <button type="submit" class="btn" style="width:100%">Create Assignment</button>
+            </form>
+            <div class="section-title"><i class="fas fa-list"></i><span>Existing Assignments</span></div>
+            <div class="assignments-table"><table width="100%"><thead><tr><th>Course</th><th>Title</th><th>Due Date</th><th>Submissions</th></tr></thead><tbody id="existingAssignments"></tbody></table></div>
+        </div>
+
+        <div id="grading" class="section" style="display:none">
+            <div class="section-title"><i class="fas fa-graduation-cap"></i><span>Grade Submissions</span></div>
+            <select id="gradeCourseSelect" onchange="loadSubmissionsForGrading()" style="width:100%; padding:12px; margin-bottom:20px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:10px; color:white"><option>Select a course</option></select>
+            <div id="submissionsForGrading"><div class="loading">Select a course to view submissions</div></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let instructorCourses = [];
+
+        (function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!token || !user) { window.location.href = 'index.html'; return; }
+            if (user.role !== 'Instructor') {
+                if (user.role === 'Student') window.location.href = 'student.html';
+                else if (user.role === 'Admin') window.location.href = 'admin.html';
+            }
+            document.getElementById('instructorName').textContent = user.full_name || user.username;
+            loadMyCourses();
+        })();
+
+        async function loadMyCourses() {
+            try {
+                const response = await fetch(`${API_URL}/my-courses`, { headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` } });
+                instructorCourses = await response.json();
+                if (instructorCourses.length === 0) { document.getElementById('myCoursesList').innerHTML = '<div style="text-align:center;padding:40px;">You haven\'t created any courses yet. Use "Create Course" to get started!</div>'; return; }
+                document.getElementById('myCoursesList').innerHTML = instructorCourses.map(c => `<div class="course-card"><div class="course-code">${c.code}</div><div class="course-title">${c.title}</div><div class="course-schedule">${c.schedule || 'Schedule TBA'}</div><button class="create-btn" onclick="showCreateAssignmentForCourse(${c.id})"><i class="fas fa-plus"></i> Add Assignment</button></div>`).join('');
+                const courseSelect = document.getElementById('assignmentCourseId');
+                const gradeSelect = document.getElementById('gradeCourseSelect');
+                if (courseSelect) courseSelect.innerHTML = instructorCourses.map(c => `<option value="${c.id}">${c.title}</option>`).join('');
+                if (gradeSelect) gradeSelect.innerHTML = '<option value="">Select a course</option>' + instructorCourses.map(c => `<option value="${c.id}">${c.title}</option>`).join('');
+            } catch(e) { console.error(e); }
+        }
+
+        document.getElementById('createCourseForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const courseData = { code: document.getElementById('courseCode').value, title: document.getElementById('courseTitle').value, description: document.getElementById('courseDescription').value, schedule: document.getElementById('courseSchedule').value, max_students: parseInt(document.getElementById('courseMaxStudents').value) };
+            try {
+                const response = await fetch(`${API_URL}/courses`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('token')}` }, body: JSON.stringify(courseData) });
+                const data = await response.json();
+                showNotification(data.message, response.ok ? 'success' : 'error');
+                if (response.ok) setTimeout(() => location.reload(), 1500);
+            } catch(e) { showNotification('Error creating course', 'error'); }
+        });
+
+        document.getElementById('createAssignmentForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const assignmentData = { course_id: parseInt(document.getElementById('assignmentCourseId').value), title: document.getElementById('assignmentTitle').value, description: document.getElementById('assignmentDescription').value, due_date: document.getElementById('assignmentDueDate').value, max_score: parseFloat(document.getElementById('assignmentMaxScore').value) };
+            try {
+                const response = await fetch(`${API_URL}/assignments`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${localStorage.getItem('token')}` }, body: JSON.stringify(assignmentData) });
+                const data = await response.json();
+                showNotification(data.message, response.ok ? 'success' : 'error');
+                if (response.ok) { document.getElementById('createAssignmentForm').reset(); loadExistingAssignments(); }
+            } catch(e) { showNotification('Error creating assignment', 'error'); }
+        });
+
+        async function loadExistingAssignments() {
+            try {
+                const response = await fetch(`${API_URL}/assignments`, { headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` } });
+                const assignments = await response.json();
+                document.getElementById('existingAssignments').innerHTML = assignments.map(a => `<tr><td>${a.course_title}</td><td>${a.title}</td><td>${new Date(a.due_date).toLocaleDateString()}</td><td>-</td>`).join('');
+            } catch(e) { console.error(e); }
+        }
+
+        async function loadSubmissionsForGrading() {
+            const courseId = document.getElementById('gradeCourseSelect').value;
+            if (!courseId) { document.getElementById('submissionsForGrading').innerHTML = '<div class="loading">Select a course to view submissions</div>'; return; }
+            document.getElementById('submissionsForGrading').innerHTML = '<div class="loading">Loading submissions...</div>';
+            try {
+                const assignmentsResp = await fetch(`${API_URL}/assignments`, { headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` } });
+                const allAssignments = await assignmentsResp.json();
+                const courseAssignments = allAssignments.filter(a => a.course_title && instructorCourses.find(c => c.id == courseId && c.title === a.course_title));
+                if (courseAssignments.length === 0) { document.getElementById('submissionsForGrading').innerHTML = '<div style="padding:40px;text-align:center;">No assignments for this course yet.</div>'; return; }
+                let html = '';
+                for (const assign of courseAssignments) {
+                    const gradesResp = await fetch(`${API_URL}/grades`, { headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` } });
+                    const allGrades = await gradesResp.json();
+                    html += `<h3 style="margin-top:20px;color:#fdf04c">${assign.title}</h3><table width="100%"><thead><th>Student</th><th>Submitted</th><th>Grade</th><th>Feedback</th><th>Action</th></thead><tbody>`;
+                    // Mock submission data for demo - in production you'd have proper endpoint
+                    html += `<tr><td colspan="5" style="text-align:center">Connect to backend for full submission data</td></tr></tbody></table>`;
+                }
+                document.getElementById('submissionsForGrading').innerHTML = html;
+            } catch(e) { console.error(e); document.getElementById('submissionsForGrading').innerHTML = '<div class="loading">Error loading submissions</div>'; }
+        }
+
+        function showCreateAssignmentForCourse(courseId) { document.getElementById('assignmentCourseId').value = courseId; showSection('assignments'); }
+        function showSection(id) { ['my-courses','create-course','assignments','grading'].forEach(s => { const el = document.getElementById(s); if (el) el.style.display = s === id ? 'block' : 'none'; }); if (id === 'assignments') loadExistingAssignments(); }
+        function logout() { localStorage.removeItem('token'); localStorage.removeItem('user'); window.location.href = 'index.html'; }
+        function showNotification(msg, type) { const notif = document.createElement('div'); notif.className = `notification ${type}`; notif.textContent = msg; notif.style.cssText = `position:fixed;top:20px;right:20px;padding:15px 25px;background:${type === 'success' ? '#4ecdc4' : '#ff6b6b'};color:white;border-radius:10px;z-index:1000;animation:slideIn 0.3s ease;`; document.body.appendChild(notif); setTimeout(() => notif.remove(), 3000); }
+    </script>
+</body>
+</html>

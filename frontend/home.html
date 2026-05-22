@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Management System | Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1f2e 0%, #2a323f 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: rgba(26, 31, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            border-bottom: 1px solid rgba(253, 240, 76, 0.3);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fdf04c, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo i {
+            color: #fdf04c;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 8px 16px;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(253, 240, 76, 0.2);
+            color: #fdf04c;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Background Shapes */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #fdf04c, #ff6b6b);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #4ecdc4, #556270);
+            bottom: -150px;
+            right: -100px;
+            animation-delay: 5s;
+        }
+
+        .shape-3 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #fdf04c, #4ecdc4);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 10s;
+            opacity: 0.1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, -30px) rotate(10deg); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 10;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fdf04c, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero .tagline {
+            font-size: 20px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 30px;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease;
+        }
+
+        .quote-text {
+            font-size: 24px;
+            font-style: italic;
+            color: #fdf04c;
+            margin: 40px 0;
+            padding: 20px;
+            border-left: 4px solid #fdf04c;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .quote-text i {
+            margin-right: 10px;
+            color: #ff6b6b;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #fdf04c, #ff6b6b);
+            border: none;
+            padding: 18px 50px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1f2e;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(253, 240, 76, 0.3);
+            animation: fadeInUp 1.4s ease;
+            margin-top: 20px;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(253, 240, 76, 0.5);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 40px;
+            background: rgba(26, 31, 46, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 36px;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .features h2 span {
+            background: linear-gradient(135deg, #fdf04c, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #fdf04c;
+        }
+
+        .feature-card i {
+            font-size: 50px;
+            color: #fdf04c;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0,0,0,0.3);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .tagline {
+                font-size: 16px;
+            }
+            
+            .quote-text {
+                font-size: 18px;
+            }
+            
+            .features {
+                padding: 50px 20px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> CourseManager
+        </div>
+        <div class="nav-links">
+            <a href="home.html"><i class="fas fa-home"></i> Home</a>
+            <a href="#" onclick="showAlert()"><i class="fas fa-user-graduate"></i> Student</a>
+            <a href="#" onclick="showAlert()"><i class="fas fa-chalkboard-user"></i> Instructor</a>
+            <a href="#" onclick="showAlert()"><i class="fas fa-crown"></i> Admin</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        
+        <div class="hero-content">
+            <h1>Welcome to Course Management System</h1>
+            <p class="tagline">
+                Your learning, simplified. Our Course Management System brings everything together — courses, grades, resources, and collaboration — in one smart platform. Easy to use, built for growth, and designed to keep you ahead.
+            </p>
+            
+            <div class="quote-text">
+                <i class="fas fa-quote-left"></i>
+                Step inside and experience the future of learning today.
+            </div>
+            
+            <button class="start-btn" onclick="startJourney()">
+                <i class="fas fa-rocket"></i> Start Your Journey
+            </button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2>Why Choose <span>CourseManager</span>?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-book-open"></i>
+                <h3>Course Management</h3>
+                <p>Create, manage, and organize courses with ease. Assign instructors and track progress.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-tasks"></i>
+                <h3>Assignments & Grading</h3>
+                <p>Create assignments, accept submissions, and grade student work all in one place.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Track Progress</h3>
+                <p>Monitor student performance with detailed gradebooks and analytics.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-users"></i>
+                <h3>Role-Based Access</h3>
+                <p>Dedicated dashboards for Students, Instructors, and Administrators.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Course Management System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function startJourney() {
+            // Check if user is already logged in
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            
+            if (token && user) {
+                // User is logged in, redirect to their dashboard
+                if (user.role === 'Admin') window.location.href = 'admin.html';
+                else if (user.role === 'Instructor') window.location.href = 'instructor.html';
+                else window.location.href = 'student.html';
+            } else {
+                // User not logged in, go to registration page
+                window.location.href = 'index.html';
+            }
+        }
+        
+        function showAlert() {
+            // Check if user is logged in
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            
+            if (token && user) {
+                // User is logged in, redirect to their dashboard
+                if (user.role === 'Admin') window.location.href = 'admin.html';
+                else if (user.role === 'Instructor') window.location.href = 'instructor.html';
+                else if (user.role === 'Student') window.location.href = 'student.html';
+            } else {
+                // User not logged in, show message and redirect to login
+                alert('Please login or register to access this page.');
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // Add smooth scroll animation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Management System | Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="curved-shape"></div>
+        <div class="curved-shape2"></div>
+        
+        <!-- Login Form -->
+        <div class="form-box Login" id="loginForm">
+            <h2 class="animation" style="--i:0; --s:1">Login</h2>
+            <form id="loginFormElement">
+                <div class="input-box animation" style="--i:1; --s:2">
+                    <input type="text" id="loginUsername" required>
+                    <label>Username</label>
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="input-box animation" style="--i:2; --s:3">
+                    <input type="password" id="loginPassword" required>
+                    <label>Password</label>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div class="input-box animation" style="--i:3; --s:4">
+                    <button class="btn" type="submit">Login</button>
+                </div>
+                <div class="regi-link animation" style="--i:4; --s:5">
+                    <p>Don't have an account? <a href="#" id="showSignup">Sign Up</a></p>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Signup Form -->
+        <div class="form-box Signup" id="signupForm" style="display: none;">
+            <h2 class="animation" style="--i:0; --s:1">Sign Up</h2>
+            <form id="signupFormElement">
+                <div class="input-box animation" style="--i:1; --s:2">
+                    <input type="text" id="signupFullName" required>
+                    <label>Full Name</label>
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="input-box animation" style="--i:2; --s:3">
+                    <input type="text" id="signupUsername" required>
+                    <label>Username</label>
+                    <i class="fa-solid fa-user-tag"></i>
+                </div>
+                <div class="input-box animation" style="--i:3; --s:4">
+                    <input type="email" id="signupEmail" required>
+                    <label>Email</label>
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="input-box animation" style="--i:4; --s:5">
+                    <input type="password" id="signupPassword" required>
+                    <label>Password (min 8 chars)</label>
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div class="input-box animation" style="--i:5; --s:6">
+                    <select id="signupRole" class="role-select">
+                        <option value="Student">Student</option>
+                        <option value="Instructor">Instructor</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+                <div class="input-box animation" style="--i:6; --s:7">
+                    <button class="btn" type="submit">Register</button>
+                </div>
+                <div class="regi-link animation" style="--i:7; --s:8">
+                    <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Info Content -->
+        <div class="info-content Login">
+            <h2 class="animation" style="--i:0; --s:1">WELCOME BACK!</h2>
+            <p class="animation" style="--i:1; --s:2">Login to access your courses, assignments, and grades.</p>
+        </div>
+        <div class="info-content Signup">
+            <h2 class="animation" style="--i:0; --s:1">JOIN WITH US?</h2>
+            <p class="animation" style="--i:1; --s:2">Create an account to start your learning journey.</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

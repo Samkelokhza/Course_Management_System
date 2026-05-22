@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: cms_postgres
+    environment:
+      POSTGRES_DB: cms_db
+      POSTGRES_USER: cms_user
+      POSTGRES_PASSWORD: Sam123@#%
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - cms_network
+
+  backend:
+    build: ./backend
+    container_name: cms_backend
+    environment:
+      DATABASE_URL: postgresql://cms_user:cms_password123@postgres:5432/cms_db
+      SECRET_KEY: your-super-secret-key-change-this
+    ports:
+      - "5000:5000"
+    depends_on:
+      - postgres
+    volumes:
+      - ./backend:/app
+      - uploads:/app/uploads
+    networks:
+      - cms_network
+
+  frontend:
+    build: ./frontend
+    container_name: cms_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - cms_network
+
+volumes:
+  postgres_data:
+  uploads:
+
+networks:
+  cms_network:
+    driver: bridge

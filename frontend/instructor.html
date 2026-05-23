@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructor Dashboard | Course Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1f2e 0%, #2a323f 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(26, 31, 46, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border: 1px solid rgba(253, 240, 76, 0.3);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fdf04c, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(253, 240, 76, 0.2);
+            border-color: #fdf04c;
+            color: #fdf04c;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Welcome Card */
+        .welcome-card {
+            background: linear-gradient(135deg, #2a323f, #1a1f2e);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(253, 240, 76, 0.3);
+            text-align: center;
+        }
+
+        .welcome-card h1 {
+            color: #fdf04c;
+            margin-bottom: 10px;
+        }
+
+        .welcome-card p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #fdf04c;
+        }
+
+        .stat-label {
+            color: rgba(255,255,255,0.7);
+            margin-top: 5px;
+        }
+
+        /* Section */
+        .section {
+            background: rgba(26, 31, 46, 0.8);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section h2 {
+            color: white;
+            margin-bottom: 20px;
+            border-left: 4px solid #fdf04c;
+            padding-left: 15px;
+        }
+
+        /* Course Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .course-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 20px;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            border-color: #fdf04c;
+        }
+
+        .course-code {
+            font-size: 12px;
+            color: #fdf04c;
+            text-transform: uppercase;
+        }
+
+        .course-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: white;
+        }
+
+        .course-info {
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 5px;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 5px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #fdf04c;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #fdf04c, #ff6b6b);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        th {
+            color: #fdf04c;
+        }
+
+        .grade-input {
+            width: 80px;
+            padding: 8px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 5px;
+            color: white;
+        }
+
+        .submit-grade {
+            background: #4ecdc4;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #fdf04c;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                👨‍🏫 Instructor Portal | Course Management System
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showSection('courses')">📚 My Courses</button>
+                <button class="nav-btn" onclick="showSection('create-course')">➕ Create Course</button>
+                <button class="nav-btn" onclick="showSection('assignments')">📝 Create Assignment</button>
+                <button class="nav-btn" onclick="showSection('grade')">🎯 Grade Submissions</button>
+                <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+            </div>
+        </div>
+
+        <!-- Welcome Card -->
+        <div class="welcome-card">
+            <h1>Welcome, <span id="instructorName">Instructor</span>!</h1>
+            <p>Manage your courses, create assignments, and grade student submissions</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="coursesCount">0</div>
+                <div class="stat-label">My Courses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="assignmentsCount">0</div>
+                <div class="stat-label">Assignments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="submissionsCount">0</div>
+                <div class="stat-label">Submissions</div>
+            </div>
+        </div>
+
+        <!-- My Courses Section -->
+        <div id="coursesSection" class="section active">
+            <h2>📚 My Courses</h2>
+            <div id="myCoursesList" class="courses-grid">
+                <div class="loading">Loading your courses...</div>
+            </div>
+        </div>
+
+        <!-- Create Course Section -->
+        <div id="createCourseSection" class="section">
+            <h2>➕ Create New Course</h2>
+            <form id="createCourseForm" style="max-width: 600px;">
+                <div class="form-group">
+                    <label>Course Code</label>
+                    <input type="text" id="courseCode" placeholder="e.g., CS301" required>
+                </div>
+                <div class="form-group">
+                    <label>Course Title</label>
+                    <input type="text" id="courseTitle" placeholder="e.g., Advanced Web Development" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="courseDesc" rows="3" placeholder="Course description..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Schedule</label>
+                    <input type="text" id="courseSchedule" placeholder="e.g., Mon/Wed 2:00-3:30 PM">
+                </div>
+                <div class="form-group">
+                    <label>Max Students</label>
+                    <input type="number" id="courseMaxStudents" value="30">
+                </div>
+                <button type="submit" class="btn">Create Course</button>
+            </form>
+        </div>
+
+        <!-- Create Assignment Section -->
+        <div id="assignmentsSection" class="section">
+            <h2>📝 Create Assignment</h2>
+            <form id="createAssignmentForm" style="max-width: 600px;">
+                <div class="form-group">
+                    <label>Select Course</label>
+                    <select id="assignmentCourseId" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Assignment Title</label>
+                    <input type="text" id="assignmentTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="assignmentDesc" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Due Date</label>
+                    <input type="datetime-local" id="assignmentDueDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Max Score</label>
+                    <input type="number" id="assignmentMaxScore" value="100">
+                </div>
+                <button type="submit" class="btn">Create Assignment</button>
+            </form>
+        </div>
+
+        <!-- Grade Submissions Section -->
+        <div id="gradeSection" class="section">
+            <h2>🎯 Grade Submissions</h2>
+            <div class="form-group">
+                <label>Select Course</label>
+                <select id="gradeCourseSelect" onchange="loadSubmissions()"></select>
+            </div>
+            <div id="submissionsList">
+                <div class="loading">Select a course to view submissions</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+        if (!token || !user) {
+            window.location.href = 'index.html';
+        }
+
+        if (user.role !== 'Instructor') {
+            if (user.role === 'Admin') window.location.href = 'admin.html';
+            else if (user.role === 'Student') window.location.href = 'student.html';
+        }
+
+        document.getElementById('instructorName').textContent = user.full_name || user.username;
+
+        loadMyCourses();
+        loadCourseSelectors();
+
+        async function loadMyCourses() {
+            try {
+                const response = await fetch(`${API_URL}/my-courses`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const courses = await response.json();
+                
+                document.getElementById('coursesCount').textContent = courses.length;
+
+                if (courses.length === 0) {
+                    document.getElementById('myCoursesList').innerHTML = '<div style="text-align:center;padding:40px;">You haven\'t created any courses yet. Use "Create Course" to get started!</div>';
+                    return;
+                }
+
+                document.getElementById('myCoursesList').innerHTML = courses.map(course => `
+                    <div class="course-card">
+                        <div class="course-code">${course.code}</div>
+                        <div class="course-title">${course.title}</div>
+                        <div class="course-info">📅 ${course.schedule || 'Schedule TBA'}</div>
+                        <div class="course-info">👥 Max Students: ${course.max_students || 30}</div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function loadCourseSelectors() {
+            try {
+                const response = await fetch(`${API_URL}/my-courses`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const courses = await response.json();
+                
+                const assignmentSelect = document.getElementById('assignmentCourseId');
+                const gradeSelect = document.getElementById('gradeCourseSelect');
+                
+                const options = courses.map(c => `<option value="${c.id}">${c.title} (${c.code})</option>`).join('');
+                
+                assignmentSelect.innerHTML = '<option value="">Select a course</option>' + options;
+                gradeSelect.innerHTML = '<option value="">Select a course</option>' + options;
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // Create Course
+        document.getElementById('createCourseForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const courseData = {
+                code: document.getElementById('courseCode').value,
+                title: document.getElementById('courseTitle').value,
+                description: document.getElementById('courseDesc').value,
+                schedule: document.getElementById('courseSchedule').value,
+                max_students: parseInt(document.getElementById('courseMaxStudents').value)
+            };
+            
+            try {
+                const response = await fetch(`${API_URL}/courses`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(courseData)
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    alert('✅ Course created successfully!');
+                    document.getElementById('createCourseForm').reset();
+                    loadMyCourses();
+                    loadCourseSelectors();
+                } else {
+                    alert('❌ ' + data.message);
+                }
+            } catch (error) {
+                alert('❌ Error creating course');
+            }
+        });
+
+        // Create Assignment
+        document.getElementById('createAssignmentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const assignmentData = {
+                course_id: parseInt(document.getElementById('assignmentCourseId').value),
+                title: document.getElementById('assignmentTitle').value,
+                description: document.getElementById('assignmentDesc').value,
+                due_date: document.getElementById('assignmentDueDate').value,
+                max_score: parseFloat(document.getElementById('assignmentMaxScore').value)
+            };
+            
+            try {
+                const response = await fetch(`${API_URL}/assignments`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(assignmentData)
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    alert('✅ Assignment created successfully!');
+                    document.getElementById('createAssignmentForm').reset();
+                } else {
+                    alert('❌ ' + data.message);
+                }
+            } catch (error) {
+                alert('❌ Error creating assignment');
+            }
+        });
+
+        async function loadSubmissions() {
+            const courseId = document.getElementById('gradeCourseSelect').value;
+            if (!courseId) {
+                document.getElementById('submissionsList').innerHTML = '<div class="loading">Select a course to view submissions</div>';
+                return;
+            }
+            
+            document.getElementById('submissionsList').innerHTML = '<div class="loading">Loading submissions...</div>';
+            
+            try {
+                const assignmentsResponse = await fetch(`${API_URL}/assignments`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const assignments = await assignmentsResponse.json();
+                
+                // Filter assignments for this course
+                const courseAssignments = assignments.filter(a => a.course_id == courseId);
+                
+                if (courseAssignments.length === 0) {
+                    document.getElementById('submissionsList').innerHTML = '<div class="loading">No assignments for this course yet.</div>';
+                    return;
+                }
+                
+                let html = '';
+                for (const assignment of courseAssignments) {
+                    html += `
+                        <div style="margin-top: 30px;">
+                            <h3 style="color: #fdf04c;">📌 ${assignment.title}</h3>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr><th>Student Name</th><th>Submitted At</th><th>Status</th><th>Grade</th><th>Action</th></tr>
+                                    </thead>
+                                    <tbody id="submissions-${assignment.id}">
+                                        <tr><td colspan="5" style="text-align:center;">Loading submissions...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `;
+                }
+                document.getElementById('submissionsList').innerHTML = html;
+                
+                // Load submissions for each assignment
+                for (const assignment of courseAssignments) {
+                    await loadSubmissionsForAssignment(assignment.id);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function loadSubmissionsForAssignment(assignmentId) {
+            try {
+                const gradesResponse = await fetch(`${API_URL}/grades`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const grades = await gradesResponse.json();
+                
+                // For demo, show message about submissions
+                const tbody = document.getElementById(`submissions-${assignmentId}`);
+                tbody.innerHTML = `
+                    <tr><td colspan="5" style="text-align:center;">Submissions will appear here. Students need to submit assignments first.</td></tr>
+                `;
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function showSection(sectionName) {
+            const sections = ['coursesSection', 'createCourseSection', 'assignmentsSection', 'gradeSection'];
+            sections.forEach(section => {
+                const el = document.getElementById(section);
+                if (el) el.classList.remove('active');
+            });
+            
+            let activeSection;
+            switch(sectionName) {
+                case 'courses':
+                    activeSection = 'coursesSection';
+                    break;
+                case 'create-course':
+                    activeSection = 'createCourseSection';
+                    break;
+                case 'assignments':
+                    activeSection = 'assignmentsSection';
+                    break;
+                case 'grade':
+                    activeSection = 'gradeSection';
+                    break;
+            }
+            
+            if (activeSection) {
+                document.getElementById(activeSection).classList.add('active');
+            }
+            
+            // Update active button style
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

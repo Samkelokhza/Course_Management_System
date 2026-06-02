@@ -631,18 +631,18 @@ if __name__ == '__main__':
         
         if roles_created:
             db.session.commit()
-            print("✅ Default roles created: Admin, Instructor, Student")
+            print(" Default roles created: Admin, Instructor, Student")
         
         print("=" * 60)
-        print("🎓 COURSE MANAGEMENT SYSTEM")
+        print(" COURSE MANAGEMENT SYSTEM")
         print("=" * 60)
-        print("📊 Database: PostgreSQL")
-        print("✅ Database initialized successfully!")
-        print("📝 No test accounts created - users must register")
-        print("🔐 Password policy: Minimum 8 characters")
+        print(" Database: PostgreSQL")
+        print(" Database initialized successfully!")
+        print(" No test accounts created - users must register")
+        print(" Password policy: Minimum 8 characters")
         print("=" * 60)
-        print("🌐 Server running on http://0.0.0.0:5000")
-        print("📋 API endpoints ready at /api/*")
+        print(" Server running on http://0.0.0.0:5000")
+        print(" API endpoints ready at /api/*")
         print("=" * 60)
     
     app.run(host='0.0.0.0', port=5000, debug=True)

@@ -295,8 +295,8 @@
                     <div class="course-card">
                         <div class="course-code">${course.code}</div>
                         <div class="course-title">${course.title}</div>
-                        <div class="course-info">👨‍🏫 ${course.instructor}</div>
-                        <div class="course-info">📅 ${course.schedule || 'Schedule TBA'}</div>
+                        <div class="course-info"> ${course.instructor}</div>
+                        <div class="course-info"> ${course.schedule || 'Schedule TBA'}</div>
                         <div class="enrolled-badge">✅ Enrolled</div>
                     </div>
                 `).join('');
@@ -330,10 +330,10 @@
                     <div class="course-card">
                         <div class="course-code">${course.code}</div>
                         <div class="course-title">${course.title}</div>
-                        <div class="course-info">👨‍🏫 ${course.instructor}</div>
-                        <div class="course-info">📅 ${course.schedule || 'Schedule TBA'}</div>
-                        <div class="course-info">👥 ${course.enrolled_count || 0}/${course.max_students || 30} students</div>
-                        <button class="btn" onclick="enrollCourse(${course.id})">📝 Enroll Now</button>
+                        <div class="course-info"> ${course.instructor}</div>
+                        <div class="course-info"> ${course.schedule || 'Schedule TBA'}</div>
+                        <div class="course-info"> ${course.enrolled_count || 0}/${course.max_students || 30} students</div>
+                        <button class="btn" onclick="enrollCourse(${course.id})"> Enroll Now</button>
                     </div>
                 `).join('');
             } catch (error) {

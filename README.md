@@ -1,4 +1,4 @@
-# 🎓 Course Management System
+#  Course Management System
 
 A complete Learning Management System (LMS) built with Flask, PostgreSQL, and vanilla JavaScript. Features role-based dashboards for Students, Instructors, and Administrators with course management, assignment submission, grading, and real-time enrollment.
 
